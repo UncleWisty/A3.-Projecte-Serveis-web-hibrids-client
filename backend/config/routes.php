@@ -6,8 +6,31 @@ use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\SubjectController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\OAuthController;
+use App\Http\Controllers\AuthController;
 
 return [
+    // ── Auth routes (no Bearer required) ────────────────────────────────────
+    [
+        'method'  => 'GET',
+        'path'    => '/auth/login',
+        'handler' => [AuthController::class, 'loginWithGoogle'],
+    ],
+    [
+        'method'  => 'GET',
+        'path'    => '/auth/callback',
+        'handler' => [AuthController::class, 'googleCallback'],
+    ],
+    [
+        'method'  => 'POST',
+        'path'    => '/auth/register',
+        'handler' => [AuthController::class, 'register'],
+    ],
+    [
+        'method'  => 'POST',
+        'path'    => '/auth/login-local',
+        'handler' => [AuthController::class, 'loginLocal'],
+    ],
+
     [
         'method' => 'POST',
         'path' => '/api/oauth/token',

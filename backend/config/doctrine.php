@@ -6,7 +6,10 @@ use Doctrine\ORM\ORMSetup;
 use Doctrine\DBAL;
 
 return function(): EntityManager {
-    $paths = [__DIR__ . '/../src/Domain'];
+    $paths = [
+        __DIR__ . '/../src/Domain',
+        __DIR__ . '/../src/Auth/Domain',
+    ];
     $isDevMode = true;
     $config = ORMSetup::createAttributeMetadataConfig(
         $paths,

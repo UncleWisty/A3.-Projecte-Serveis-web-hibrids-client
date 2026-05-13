@@ -1,0 +1,21 @@
+# Root-level .dockerignore
+# Keeps build contexts lean and prevents local vendor dirs from polluting images
+
+# Backend
+backend/vendor/
+backend/.env
+backend/.env.local
+
+# Frontend
+frontend/vendor/
+frontend/node_modules/
+frontend/.env
+frontend/.env.local
+frontend/public/hot
+frontend/public/build
+
+# Git & IDE
+.git/
+.gitignore
+**/.DS_Store
+**/Thumbs.db

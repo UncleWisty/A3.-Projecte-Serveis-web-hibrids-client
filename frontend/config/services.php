@@ -37,9 +37,7 @@ return [
 
     'school_api' => [
         'base_url' => \env('BACKEND_API_BASE_URL', 'http://localhost:8000/api'),
-        'token_url' => \env('BACKEND_OAUTH_TOKEN_URL', 'http://localhost:8000/api/oauth/token'),
-        'client_id' => \env('BACKEND_OAUTH_CLIENT_ID', 'school-spa-client'),
-        'client_secret' => \env('BACKEND_OAUTH_CLIENT_SECRET', 'school-spa-secret'),
+        'backend_public_url' => \env('BACKEND_PUBLIC_URL', 'http://localhost:8000'),
     ],
 
 ];

@@ -4,6 +4,7 @@ namespace App\Http\Routing;
 
 use App\Http\Request;
 use App\Http\ResponseJson;
+use App\Infrastructure\Auth\Token\TokenValidator;
 use Doctrine\ORM\EntityManagerInterface;
 
 class Router
@@ -17,8 +18,6 @@ class Router
 
     function dispatch(Request $request, EntityManagerInterface $em)
     {
-           error_log('Router DEBUG - Method: ' . $request->getMethod() . ', URI: ' . $request->getUri());
-
         if ($this->requiresAuth($request->getUri())) {
             $oauth = new \App\Security\OAuthService($em->getConnection());
             $authorization = (string) $request->getHeader('authorization');
@@ -30,7 +29,13 @@ class Router
             }
 
             $token = trim((string) ($matches[1] ?? ''));
-            if (!$oauth->validateAccessToken($token)) {
+
+            // Accept either opaque client-credentials token OR a user JWT
+                $oauthCfg  = require __DIR__ . '/../../../config/oauth.php';
+            $validator = new TokenValidator($oauthCfg['jwt']['secret'], $oauthCfg['jwt']['algo']);
+            $isValid   = $oauth->validateAccessToken($token) || $validator->validate($token) !== null;
+
+            if (!$isValid) {
                 $response = new ResponseJson(401, ['error' => 'Invalid access token']);
                 $response->send();
                 return;
@@ -59,6 +64,11 @@ class Router
 
     private function requiresAuth(string $uri): bool
     {
+        // Public routes: auth flow and token issuance
+        if (str_starts_with($uri, '/auth/')) {
+            return false;
+        }
+
         if (!str_starts_with($uri, '/api/')) {
             return false;
         }

@@ -12,7 +12,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'oauth.api' => \App\Http\Middleware\EnsureApiOAuthAuthenticated::class,
+            'auth.jwt' => \App\Http\Middleware\EnsureAuthenticated::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

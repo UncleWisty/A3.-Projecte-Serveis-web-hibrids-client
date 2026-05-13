@@ -41,6 +41,11 @@ final class Request
         return $this->headers[$key] ?? null;
     }
 
+    public function getQueryParam(string $name): ?string
+    {
+        return isset($_GET[$name]) ? (string) $_GET[$name] : null;
+    }
+
     private function resolveHeaders(): array
     {
         $headers = [];
